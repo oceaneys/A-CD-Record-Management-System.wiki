@@ -1,8 +1,16 @@
 container_of的实现:
 
 container_of用于在知道结构体内部元素的情况下，求得结构体本身的地址。
+已知：
+1）结构体的类型
+2）成员member的变量名
+3）成员member的指针
+
+求解：
+结构体地址
 
 tricks: 地址0的运用和类型强制转换
+
 
 具体实现：
 *#define offsetof(type, member) (size_t)&(((type *)0)->member)*
