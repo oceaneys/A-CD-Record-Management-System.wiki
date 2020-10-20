@@ -39,7 +39,7 @@ git checkout -b testb2        创建新分支testb2(创建新分支，并switch�
 
 git push origin testb1        将新分支testb1更新到远端(即在远端也见一个同名的分支)
 
-git branch -u origin/testb1   关联本地和远端的testb1（`-u <upstream> 等同 set-upstream-to=<upstream>`）
+git branch -u origin/testb1   关联本地和远端的testb1（`-u <upstream> 等同 set-upstream-to=<upstream>`），该动作在git checkout testb1后执行
 
 这里的`upstream = <remote>/<branch>`
 
