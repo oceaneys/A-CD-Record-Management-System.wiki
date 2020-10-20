@@ -30,3 +30,33 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 git merge <commit> 这里的commit是本地缺失的远端的commit id（多条缺失，就跟多个commit id）
 
 添加--no-commit参数可以控制本次merge**不产生commit log**，但是在执行git merge后需要手动commit一次当前的变更（git status查看）
+
+### git分支（branch）管理
+
+git branch testb1             创建新分支testb1(只创建，并不switch到新分支)
+
+git checkout -b testb2        创建新分支testb2(创建新分支，并switch到新分支)
+
+git push origin testb1        将新分支testb1更新到远端(即在远端也见一个同名的分支)
+
+git branch -u origin/testb1   关联本地和远端的testb1（`-u <upstream> 等同 set-upstream-to=<upstream>`）
+
+这里的`upstream = <remote>/<branch>`
+
+不关联：git pull 不能运行，因为其不知道和哪个远端分支来比较，原理上，git push也不能运行，但是实际操作中,git push的运行符合预期（待查）
+
+不做关联时，push方法：git push origin testb1
+
+Git: Upstream Tracking Understanding 
+
+https://mincong.io/2018/05/02/git-upstream-tracking/#git-configuration
+
+
+
+
+
+
+
+
+
+
