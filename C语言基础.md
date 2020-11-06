@@ -1,3 +1,70 @@
+### setjmp & longjmp
+
+`int setjmp(amp_buf env);`
+`void longjmp(jmp_buf env, int val);`
+
+man page: 
+```
+longjmp()  and  setjmp(3) are useful for dealing with errors and interrupts encountered in a low-level subroutine of a program.
+
+setjmp() saves the stack context/environment in env for later use by longjmp(3). 
+The stack context will be invalidated if the function which called setjmp() returns.
+
+longjmp() restores the environment saved by the last call of setjmp(3) with the corresponding env argument. After longjmp() is completed, 
+program execution continues as if the corresponding call of setjmp(3) had just returned the value val.  longjmp() cannot cause 0 to be
+returned.  If longjmp() is invoked with a second argument of 0, 1 will be returned instead.
+```
+`longjmp`和`setjmp`在程序底层子路径的错误处和中断处理上很有用处。
+
+`setjmp`当前堆栈上下文/环境存储到`jmp_buf env`变量中，`longjmp`加载前述`env`,实现跳转。（跳转到`setjmp`的调用处)
+
+`setjmp`的第一次调用的返回值为`0`，通过`longjmp`回跳后的返回值是`val`。
+
+这里的`env`必须是全局变量。
+
+
+实例：
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <setjmp.h>
+
+jmp_buf env;
+
+void jmp_point()
+{
+    fprintf(stderr, "Jumped, and unnormal exit\n");
+    exit(1);
+}
+
+int main()
+{
+    int ret;
+
+    ret = setjmp(env);
+    if(!ret)
+    {
+        printf("Start\n");
+    }
+    else if(ret == 2) //验证跳转的返回值是否等于longjmp的参数2
+    {
+        jmp_point();
+    }else{
+        printf("nothing\n");
+    }
+
+    longjmp(env, 2);
+
+    printf("Normal exit\n");
+    return 0;
+}
+
+程序输出：
+Start
+Jumped, and unnormal exit
+```
+
+
 ### volatile关键字
 `volatile int count;`
 
