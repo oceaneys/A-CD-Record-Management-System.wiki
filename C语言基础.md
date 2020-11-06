@@ -1,3 +1,16 @@
+### volatile关键字
+`volatile int count;`
+
+count在当前进程会被用到，在其他进程会被用到和修改，此种情况下，count应该做上述声明，保证count的修改可以反应到各个进程。
+
+在没有volatile时，当前进程的count会被优化，导致当前进程在用count时，直接取用的寄存器里的count值。
+
+而其他进程在修改count值时，修改的是内存中的值，致使运行结果和预期不符。
+
+volatile告诉编译器不要将count优化到寄存器（或每次用时需要从内存存取），避免了count所在的当前进程，用寄存器的count值，而不是从内存读取。
+
+
+
 ### 常量指针 VS 指针常量
 ```
 int const *p;  --   常量指针，指向的整形是常量
@@ -79,6 +92,8 @@ foo(char *fmt, ...)
 new(Set);
 new(String, "abcd");
 ```
+
+
 
 
 
