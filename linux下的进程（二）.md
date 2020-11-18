@@ -2,6 +2,11 @@
 
 有三种方式来启动进程，分别是`system()`、 `exec()`系列函数、`fork()`
 
+`system`效率不高，不常用
+
+`fork`和`exec`常常配合使用
+
+
 ### `system()`
 ```c
 #include <stdlib.h>
