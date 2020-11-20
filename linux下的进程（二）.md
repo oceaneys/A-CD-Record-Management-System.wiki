@@ -129,9 +129,44 @@ int main()
     }
     exit(0);
 }
+```
 
+# 进程终止
+
+1. 退出函数
+```c
+#include <stdlib.h>
+void exit(int status);   //退出前执行一些清理处理，然后返回内核
+void _Exit(int status);  //立即进入内核
+
+#include <unistd.h>
+void _exit(int status);  //立即进入内核
 
 ```
+
+2. `atexit`函数
+
+```c
+#include <stdlib.h>
+int atexit(void (*func)(void));
+```
+func为注册的函数，在程序终止前执行，先注册后执行，重复注册重复执行。
+
+3. 退出码
+
+如果没有调用exit和return
+
+程序退出码是main函数中最后一个函数的返回码
+
+```c
+#include <stdio.h>
+
+int main()
+{
+   printf("hello, world\n");
+}
+```
+以上程序的返回值是printf的返回值13（输出字符的个数）
 
 
 
