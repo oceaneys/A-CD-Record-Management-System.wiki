@@ -1,3 +1,41 @@
+### `typedef`定义新类型
+
+1. 数据类型定义
+
+```c
+typedef int myint;  //定义新类型myint
+
+int main()
+{
+  myint a = 1;
+  printf("%d\n",myint);
+}
+
+```
+
+2. 函数类型定义
+
+```c
+typedef int (*MyFun)(void) //定义了返回值为char类型的函数指针MyFun
+
+int func()
+{
+   printf("This is func\n");
+   return 0;
+}
+
+int main()
+{
+   MyFun myfun = func;
+   myfun();
+
+}
+
+```
+
+
+
+
 ### setjmp & longjmp
 
 `int setjmp(amp_buf env);`
@@ -106,6 +144,7 @@ int (* fun)(int x, int y)    函数指针，函数是指针
 
 ### void指针类型赋值和被赋值
 
+......
 
 ### 变参应用
 可变参数的应用，普遍的例子的是printf(const char *fmt, ...)
