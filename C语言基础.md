@@ -1,4 +1,4 @@
-### `typedef`定义新类型
+# `typedef`定义新类型
 
 1. 数据类型定义
 
@@ -33,10 +33,7 @@ int main()
 
 ```
 
-
-
-
-### setjmp & longjmp
+# setjmp & longjmp
 
 `int setjmp(amp_buf env);`
 `void longjmp(jmp_buf env, int val);`
@@ -103,7 +100,7 @@ Jumped, and unnormal exit
 ```
 
 
-### volatile关键字
+# volatile关键字
 `volatile int count;`
 
 count在当前进程会被用到，在其他进程会被用到和修改，此种情况下，count应该做上述声明，保证count的修改可以反应到各个进程。
@@ -116,7 +113,7 @@ volatile告诉编译器不要将count优化到寄存器（或每次用时需要�
 
 
 
-### 常量指针 VS 指针常量
+# 常量指针 VS 指针常量
 ```
 int const *p;  --   常量指针，指向的整形是常量
 int * const p; ---  指针常量，指针是常量
@@ -136,17 +133,17 @@ const 代表常量，*代表指针。
 `* const p`，`const`修饰的是`p`, `p`是指针变量，所以指针是常量；
 
        
-### 指针函数 VS 函数指针
+# 指针函数 VS 函数指针
 ```
 int *fun(int x, int y)       指针函数，返回值是指针
 int (* fun)(int x, int y)    函数指针，函数是指针
 ```
 
-### void指针类型赋值和被赋值
+# void指针类型赋值和被赋值
 
-......
+......留白
 
-### 变参应用
+# 变参应用
 可变参数的应用，普遍的例子的是printf(const char *fmt, ...)
 
 其内部实现大概是(from linux man page)
