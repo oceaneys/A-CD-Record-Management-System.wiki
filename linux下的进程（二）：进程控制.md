@@ -169,6 +169,48 @@ int main()
 以上程序的返回值是printf的返回值13（输出字符的个数）
 
 
+# 进程特权提升
+
+进程权限控制基于用户ID和组ID
+
+以下以用户ID的细节，组ID同样适用
+
+有三种用户ID: `real user ID(ruid)`、`effective user uid(euid)` 和 `saved set-user-ID(suid)`
+
+ruid : 实际用户ID，表示我们实际上是谁，登陆系统时用的用户名对应的id，在系统内通过id命令可以查看到的uid
+
+euid : 有效用户ID，用于文件访问权限检查
+
+suid : 保存的设置用户ID,程序执行时，由exec函数保存的euid的副本
+
+
+进程可以通过getxxuid/setxxuid一系列函数来获取/更改这些ID。
+
+### 提升权限：普通用户修改用户密码
+
+密码修改调用的是`/usr/bin/passwd`程序，其需要读写`/etc/shadow`文件，而该文件只能被具有超级用户特权的进程读写。
+
+普通用户可以修改密码的必要条件：
+
+1.`/usr/bin/passwd`属于root用户
+
+2.`passwd`程序文件增加了s权限，即设置了set-user-ID位（在root下执行：`chmod u+s /usr/bin/passwd`）
+
+在以上两个条件下，`passwd`可以具有读写`/etc/shadow`的权限。
+
+当文件设置了s权限，表明在执行该文件时，进程的euid会被设置成该文件所有者的用户ID(本案例时root的用户ID=0)
+
+### 消减权限：设定计划任务
+
+`at`程序被用来设定计划任务：在未来某个时刻运行某个程序，`atd`在设定的时间运行特定的程序。
+
+at和atd文件都属于root用户, at在设定任务时读写的都是root的用户的配置文件，因此at具有s权限，便于普通用户来设定他们各自的任务。
+
+在at程序的执行过程中，其首先会消减特权，只有当要访问配置文件是，at才会再次升级特权。
+
+对于atd也一样，其本身是root权限（cat /proc/pid/status/可以看到r/e/suid）,其最终会执行普通用户的程序，根据最小特权模型，
+
+atd根据配置文件，将fork出进程A来执行普通用户的程序，并将A进程的r/e/suid都设置成普通用户的uid，防止对特权的误用
 
 
 
